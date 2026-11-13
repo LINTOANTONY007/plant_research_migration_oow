@@ -1,0 +1,11 @@
+sudo -u postgres pg_dump -F c -b -v -f plant_research_backup.dump PlantResearch
+sudo -u postgres pg_restore -d plant_research -v plant_research_backup.dump
+
+
+docker rm -f $(docker ps -aq)
+docker rmi $(docker images -q)
+docker volume prune -a
+docker network prune
+docker system prune -a --volumes
+
+oow restoredb   --database plant_research   --database-path ./postgres_data/restore/dump-plant_research-202606291631.sql   --database-format p   --filestore-path ./postgres_data/restore/PlantResearch --filestore-format d

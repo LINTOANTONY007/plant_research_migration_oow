@@ -1,0 +1,68 @@
+Odoo16 to Curq16
+
+	    Converting odoo 16 to curq 16
+
+	    Due to change in code of OCA and Onestein OCA
+
+	    install code of curq and restore migrated DB
+
+	    1) deleted the view : res.config.settings.account.payment.partner from module - account_payment_partner and upgraded this module.
+
+	    2) deleted issues from various view , which is already in db like a sample shows above and upgraded module
+
+	    helper :
+
+	    SELECT
+	    iuv.id,
+	    iuv.name,
+	    iuv.key,
+	    iuv.type,
+	    iiv.module,
+	    iiv.name AS xml_id
+	FROM ir_ui_view iuv
+	JOIN ir_model_data iiv
+	    ON iiv.model = 'ir.ui.view'
+	   AND iiv.res_id = iuv.id
+	   and iuv.model = 'account.analytic.line'
+	WHERE iuv.arch_db::text ILIKE '%is_task_required%';
+
+
+
+user id 2 (b.buijs@bb-open.com) passwrod hash :  $pbkdf2-sha512$25000$PceYszam1Frr/T9nLOVcKw$Hs0VKAk1SoB2FlnoocPvGlznXjBjkvQvv2RcD1PB.ZyKQH5QluQgnSDPDnBetmU0y120fX66TMd6oWzetsunFA
+
+Clean up the isues
+1) delete from ir_ui_view iuv where iuv.id in (SELECT
+	    iuv.id,
+	    iuv.name,
+	    iuv.key,
+	    iuv.type,
+	    iiv.module,
+	    iiv.name AS xml_id
+	FROM ir_ui_view iuv
+	JOIN ir_model_data iiv
+	    ON iiv.model = 'ir.ui.view'
+	   AND iiv.res_id = iuv.id
+	   and iuv.model = 'res.config.settings'
+	WHERE iuv.arch_db::text ILIKE '%keep_partner_bank_without_payment_mode%');
+
+2) upgrade module  : account_banking_sepa_credit_transfer
+
+3) remove attrs to view fiscal localisation  :  attrs="{'invisible': [('has_accounting_entries','!=',False)]}"
+4) install l10n_nl_rgs_usability
+
+5) Try to insatll RGS localisation. Cooment out the code which restrictes it and remove sql constrains which ever restricts it.
+
+Eg : need to remove sql constrain  : code_company_uniq
+
+ _sql_constraints = [
+        ('code_company_uniq', 'unique (company_id, code)', 'Journal codes must be unique per company.'),
+    ]
+
+6After the RGS localisation installation  , upgrade the module where constrains are removed to revert it back and  uncomment the code.
+
+
+7) Import some accounts (back accounts) from the Mapping sheet.xlsx
+
+
+8) Run the scripts in ../scripts_rgs
+

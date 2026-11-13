@@ -1,0 +1,11 @@
+"id","name","res_id","company_id","fields_id","value_float","value_integer","value_text","value_binary","value_reference","value_datetime","type","create_uid","create_date","write_uid","write_date"
+403,property_account_income_id,"product.template,155",1,3698,,,,,"account.account,320",,many2one,1,2021-07-13 12:56:28.812,1,2021-07-13 12:56:28.812
+489,property_account_income_id,"product.template,160",1,3698,,,,,"account.account,310",,many2one,1,2022-06-30 10:57:08.705,1,2022-06-30 10:57:08.705
+490,property_account_income_id,"product.template,158",1,3698,,,,,"account.account,327",,many2one,1,2022-06-30 11:17:14.881,1,2022-06-30 11:17:14.881
+491,property_account_income_id,"product.template,159",1,3698,,,,,"account.account,327",,many2one,1,2022-06-30 11:17:28.254,1,2022-06-30 11:17:28.254
+492,property_account_income_id,"product.template,157",1,3698,,,,,"account.account,327",,many2one,1,2022-06-30 11:17:40.545,1,2022-06-30 11:17:40.545
+761,property_account_income_id,"product.template,320",1,3698,,,,,"account.account,316",,many2one,1,2024-02-26 14:24:22.582,1,2024-02-26 14:24:22.582
+2,property_account_receivable_id,,1,2861,,,,,"account.account,4622",,many2one,1,2019-08-16 10:05:21.833,2,2026-07-14 07:08:55.319
+3,property_account_payable_id,,1,2860,,,,,"account.account,4621",,many2one,1,2019-08-16 10:05:21.833,2,2026-07-14 07:08:55.319
+4,property_account_expense_categ_id,,1,3695,,,,,"account.account,4265",,many2one,1,2019-08-16 10:05:21.833,2,2026-07-14 07:08:55.319
+5,property_account_income_categ_id,,1,3694,,,,,"account.account,4325",,many2one,1,2019-08-16 10:05:21.833,2,2026-07-14 07:08:55.319

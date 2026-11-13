@@ -1,0 +1,51 @@
+Migration of Database
+
+1 ) oow init\
+  --initial-version 12.0\
+  --final-version 16.0\
+  --project-name plant_research-12-16\
+  --extra-repository OCA/web,OCA/server-tools,OCA/timesheet,OCA/bank-payment,OCA/bank-statement-import,OCA/account-financial-reporting,OCA/account-financial-tools,OCA/account-reconcile,OCA/server-auth,OCA/server-ux,OCA/hr-timesheet,OCA/l10n-netherlands,OCA/mis-builder,OCA/project,OCA/reporting-engine,odoomates/odooapps\
+  --postgresql-version 16.0
+
+ 
+2) sudo -u postgres psql -d plant_research -c "copy (select name from ir_module_module where state = 'installed' order by 1) to stdout csv" > modules.csv
+
+3) Change Country Code FR -> NL
+
+4) oow get-code
+
+5) oow guess-requirement
+
+6) oow docker-build
+
+7) Uninstall unwanted modules from the database before migration.
+7) oow restoredb \
+  --database plant_research \
+  --database-path ./postgres_data/restore/backup.sql \
+  --database-format p \
+  --filestore-path ./postgres_data/restore/PlantResearch \
+--filestore-format d
+
+
+
+oow restoredb \
+  --database plant_research \
+  --database-path ./postgres_data/restore/backup.sql \
+  --database-format p \
+  --filestore-path ./postgres_data/restore/PlantResearch \
+--filestore-format d
+
+8) oow upgrade --database plant_research
+
+9) oow run --step 6 --database plant_research
+
+
+Restoring of Databse
+
+1)  oow dumpdb\
+    --database plant_research\
+    --database-path ./postgres_data/backup/dump.sql\
+    --database-format p \
+    --filestore-path ./postgres_data/backup/filestore\
+    --filestore-format d
+    
