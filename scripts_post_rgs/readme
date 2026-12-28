@@ -1,6 +1,0 @@
-1)Install these modules :  account_install,container_install,crm_install,hr_install,l10n_nl_hr_install,project_install,sale_install
-
-
-
-2) Take database backup from curq 16 instance
-2) Upload the databse in Curq Migration Tool (curq 16 to curq 18)

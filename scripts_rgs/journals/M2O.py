@@ -301,10 +301,10 @@ tables_dict = {'account.account': 'account_account',
 df = pd.read_csv("./m2o.csv")  # output of above query
 
 conn = psycopg2.connect(
-    database="plant_research_v1_rgs_apply_script",
+    database="plant_research",
     user="odoo",
     password="root",
-    host="localhost",
+    host="localhost", # use ip of docker instance if postgres is in docker
     port="5432"
 )
 

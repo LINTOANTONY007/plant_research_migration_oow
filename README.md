@@ -421,10 +421,10 @@ oow dumpdb\
 
 # Step 7 : Pre-RGS mapping steps
 
-Once migration is done from step 4 , here we need to perform some manual things.
+Once migration is done at step 4 , here we need to perform some manual things.
 
 1) Restore the database in CURQ 16 instance.
-2) We need to install RGS fiscal localization other than current one.
+2) We need to install RGS fiscal localization other than current one.For doing the same
 
 Need to remove attrs from the view `res.config.settings.view.form.inherit.account`  :  
 ```
@@ -432,6 +432,7 @@ attrs="{'invisible': [('has_accounting_entries','!=',False)]}"
 
 ```
 3) install `l10n_nl_rgs_usability` module
+
 4) need to remove sql constrain  : `code_company_uniq`
 
  ```_sql_constraints = [
@@ -440,7 +441,9 @@ attrs="{'invisible': [('has_accounting_entries','!=',False)]}"
 ```
 5) Do the ***step 2*** if it is not done in CURQ 16 instance.
 
-6) Import the back accounts from the account_import.xlsx  from sheet name `accounts to import` : there will be 4 accounts to import
+6) Now install RGS localisation
+
+7) Import the back accounts from the account_import.xlsx  from sheet name `accounts to import` : there will be 4 accounts to import
    
 ![img_6.png](img_6.png)
 
@@ -449,8 +452,8 @@ attrs="{'invisible': [('has_accounting_entries','!=',False)]}"
 1) Run the scripts in ./scripts_rgs in the folders orders itself.Read those scripts carefully.
 
 2) Now you can revert back the **step 2** 
-3) Now database is in CURQ 16 stage
-4) Install these modules :  account_install,container_install,crm_install,hr_install,l10n_nl_hr_install,project_install,sale_install
+3) Install these modules :  account_install,container_install,crm_install,hr_install,l10n_nl_hr_install,project_install,sale_install
+4) Now database is in CURQ 16 stage
 
 # Step 9 : CURQ 16.0 to CURQ 18.0
 
