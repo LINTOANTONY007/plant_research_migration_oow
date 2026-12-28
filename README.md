@@ -440,7 +440,7 @@ attrs="{'invisible': [('has_accounting_entries','!=',False)]}"
 ```
 5) Do the ***step 2*** if it is not done in CURQ 16 instance.
 
-6) Import the back accounts from the Mapping sheet.xlsx  from sheet name `accounts to import` : there will be 4 accounts to import
+6) Import the back accounts from the account_import.xlsx  from sheet name `accounts to import` : there will be 4 accounts to import
    
 ![img_6.png](img_6.png)
 
@@ -452,7 +452,7 @@ attrs="{'invisible': [('has_accounting_entries','!=',False)]}"
 3) Now database is in CURQ 16 stage
 4) Install these modules :  account_install,container_install,crm_install,hr_install,l10n_nl_hr_install,project_install,sale_install
 
-# Step 9 : CURQ 16.0 t CURQ 18.0
+# Step 9 : CURQ 16.0 to CURQ 18.0
 
 1) Using CURQ upgrader upgrade CURQ 16.0 to CURQ 18.0
 
