@@ -40,7 +40,7 @@ oow restoredb \
 9) oow run --step 6 --database plant_research
 
 
-Restoring of Databse
+Restoring of Database
 
 1)  oow dumpdb\
     --database plant_research\

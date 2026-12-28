@@ -37,7 +37,7 @@ migration_steps:
     version: 12.0
     execution_context: regular
     complete_name: step_01__regular__12.0
-    update: True
+    update: False
 
   - name: 2
     version: 13.0

@@ -146,4 +146,9 @@ def unlink_modules(env):
 
 unlink_modules(env)
 
+
+# Drop the 2 constrains (account_journal_default_credit_account_id_fkey , account_journal_default_debit_account_id_fkey) directly from db.
+env.cr.execute("ALTER TABLE public.account_journal DROP CONSTRAINT account_journal_default_credit_account_id_fkey")
+env.cr.execute("ALTER TABLE public.account_journal DROP CONSTRAINT account_journal_default_debit_account_id_fkey")
+
 env.cr.commit()

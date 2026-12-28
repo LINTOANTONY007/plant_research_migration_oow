@@ -1,5 +1,5 @@
 # Define your list or tuple of module technical names
-modules_to_uninstall = ["sale_management", "account", "crm", "website", "stock", "project", "mrp", "hr", "mail", "contacts"]
+modules_to_uninstall = []
 
 # Find the modules in the database
 modules = env["ir.module.module"].search([("name", "in", modules_to_uninstall)])
