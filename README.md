@@ -6,11 +6,11 @@ https://gitlab.com/odoo-openupgrade-wizard/odoo-openupgrade-wizard
 
 Path to modify : /src/env_13.0/src/OCA/account-financial-tools/account_spread_cost_revenue/migrations/13.0.1.0.0
 
-
+## Step 1
 
 ![img.png](img.png)
 
-1. ***update post-migration.py*** 
+1.1 ***update post-migration.py*** 
 
 ```# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
@@ -66,8 +66,7 @@ def update_account_spread_invoice_relation(cr):
 
 ```
 
-2. ***update pre-migration.py*** 
-
+1.2 ***update pre-migration.py*** 
 
 ```
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
@@ -86,6 +85,8 @@ def migrate(env, version):
 
 
 ```
+
+# Step 2
 
 While changing existing localization the RGS localization there can be issues due to the Journal entries in the existing database . To resolve this we need to comment out some `@api.constarints` in `account` base module.
 
@@ -331,3 +332,131 @@ While changing existing localization the RGS localization there can be issues du
         return super(ResCompany, self).write(values)
 
 ```
+
+# Step 3
+Refer  : https://pypi.org/project/odoo-openupgrade-wizard/
+
+Create a virtual environment, activate it and install odoo-openupgrade-wizard using given below line :
+
+```
+pip install odoo-openupgrade-wizard
+```
+
+Using the given below commands take back up & restore from the servers or use suitable clients 
+
+eg : DBeaver / Pg Admin
+```
+sudo -u postgres pg_dump -F c -b -v -f plant_research_backup.dump PlantResearch
+sudo -u postgres pg_restore -d plant_research -v plant_research_backup.dump
+
+```
+
+Restore the Database to be migrated using below commands
+
+Refer this link for more options : https://gitlab.com/odoo-openupgrade-wizard/odoo-openupgrade-wizard/#command-restoredb
+
+**Instead of "odoo-openupgrade-wizard" you can use "oow"**
+
+```
+oow restoredb \
+  --database plant_research \
+  --database-path ./postgres_data/restore/backup.sql \
+  --database-format p \
+  --filestore-path ./postgres_data/restore/PlantResearch \
+--filestore-format d
+
+```
+
+Now the db is restored in postgres container in the given name "plant_research".
+
+# Step 4
+
+Refer : https://gitlab.com/odoo-openupgrade-wizard/odoo-openupgrade-wizard/#command-upgrade
+
+Execute given below command
+
+
+```
+
+oow upgrade --database plant_research
+
+```
+
+This will execute migration of db "plant_research" through the different versions.
+
+#### **Optional Arguments**
+
+1. You can add --first-step 2 to start at the second step.
+2. You can add --last-step 3 to end at the third step.
+
+eg : Here 12.0 to 16.0
+
+# Step 5 : optional
+
+Refer : https://gitlab.com/odoo-openupgrade-wizard/odoo-openupgrade-wizard/#command-copydb
+
+To take db copy
+
+```
+oow copydb --source plant_research --dest plant_research_v13.0
+
+```
+
+
+# Step 6
+
+Refer : https://gitlab.com/odoo-openupgrade-wizard/odoo-openupgrade-wizard/#command-dumpdb
+
+Taking Database backups
+
+```
+oow dumpdb\
+    --database plant_research\
+    --database-path ./postgres_data/backup/dump.sql\
+    --database-format p \
+    --filestore-path ./postgres_data/backup/filestore\
+    --filestore-format d
+
+```
+
+# Step 7 : Pre-RGS mapping steps
+
+Once migration is done from step 4 , here we need to perform some manual things.
+
+1) Restore the database in CURQ 16 instance.
+2) We need to install RGS fiscal localization other than current one.
+
+Need to remove attrs from the view `res.config.settings.view.form.inherit.account`  :  
+```
+attrs="{'invisible': [('has_accounting_entries','!=',False)]}"
+
+```
+3) install `l10n_nl_rgs_usability` module
+4) need to remove sql constrain  : `code_company_uniq`
+
+ ```_sql_constraints = [
+        ('code_company_uniq', 'unique (company_id, code)', 'Journal codes must be unique per company.'),
+    ]
+```
+5) Do the ***step 2*** if it is not done in CURQ 16 instance.
+
+6) Import the back accounts from the Mapping sheet.xlsx  from sheet name `accounts to import` : there will be 4 accounts to import
+   
+![img_6.png](img_6.png)
+
+# Step 8 : RGS mapping scripts
+
+1) Run the scripts in ./scripts_rgs in the folders orders itself.Read those scripts carefully.
+
+2) Now you can revert back the **step 2** 
+3) Now database is in CURQ 16 stage
+4) Install these modules :  account_install,container_install,crm_install,hr_install,l10n_nl_hr_install,project_install,sale_install
+
+# Step 9 : CURQ 16.0 t CURQ 18.0
+
+1) Using CURQ upgrader upgrade CURQ 16.0 to CURQ 18.0
+
+# Step 10 : Post-RGS mapping scripts
+
+1) Run the scripts in folder ./scripts_post_rgs in the files order.
+    steps in folder "1_delete_existing_records" first and then "2_other_corrections_by_ivo"

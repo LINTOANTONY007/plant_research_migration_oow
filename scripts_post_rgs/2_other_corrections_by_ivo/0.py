@@ -1,10 +1,49 @@
+# env.cr.execute(
+#     f"""UPDATE res_users SET operating_unit_id = (SELECT id FROM operating_unit LIMIT 1) operating_unit_id IS NULL;""")
+# env.cr.execute(
+#     f"""UPDATE account_payment SET operating_unit_id = (SELECT id FROM operating_unit LIMIT 1) operating_unit_id IS NULL;""")
+# env.cr.execute(
+#     f"""UPDATE account_move SET operating_unit_id = (SELECT id FROM operating_unit LIMIT 1) WHERE operating_unit_id IS NULL;""")
+# env.cr.execute(
+#     f"""UPDATE account_move_line SET operating_unit_id = (SELECT id FROM operating_unit LIMIT 1) WHERE operating_unit_id IS NULL;""")
 
+operating_unit_id = env['operating.unit'].search([], limit=1)
 
+users = env['res.users'].search([('operating_unit_ids', '=', False)])
+users.write({
+    'operating_unit_ids': [(4, operating_unit_id.id)],
+    'assigned_operating_unit_ids': [(4, operating_unit_id.id)],
+    'default_operating_unit_id': operating_unit_id.id
+})
+
+payments = env['account.payment'].search([('operating_unit_id', '=', False)])
+payments.write({'operating_unit_id': operating_unit_id and operating_unit_id.id or False})
+
+sales = env['sale.order'].search([('operating_unit_id', '=', False)])
+sales.write({'operating_unit_id': operating_unit_id and operating_unit_id.id or False})
+
+sales_lines = env['sale.order.line'].search([('operating_unit_id', '=', False)])
+sales_lines.write({'operating_unit_id': operating_unit_id and operating_unit_id.id or False})
+
+journals = env['account.journal'].search([('operating_unit_id', '=', False)])
+journals.write({'operating_unit_id': operating_unit_id and operating_unit_id.id or False})
+
+ams = env['account.move'].search([('operating_unit_id', '=', False)])
+ams.write({'operating_unit_id': operating_unit_id and operating_unit_id.id or False})
+
+amls = env['account.move.line'].search([('operating_unit_id', '=', False)])
+amls.write({'operating_unit_id': operating_unit_id and operating_unit_id.id or False})
+
+account_bank_statement_line = env['account.bank.statement.line'].search([('operating_unit_id', '=', False)])
+account_bank_statement_line.write({'operating_unit_id': operating_unit_id and operating_unit_id.id or False})
+
+analytic_accounts = env['account.analytic.account'].search([('operating_unit_id', '=', False)])
+analytic_accounts.write({
+    'operating_unit_ids': [(4, operating_unit_id.id)]
+})
 
 # deleted  dutch lang ,deleted language with code nl(archived)
 env['res.lang'].with_context(lang='en_US').search([('name', '=', 'Nederlands'), ('code', '=', 'nl')], limit=1).unlink()
-
-
 
 # Added project_id for sub tasks (same project_id as parent_id) with no project_id but parent_id
 env.cr.execute(f"""UPDATE project_task pt
