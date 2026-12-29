@@ -424,6 +424,9 @@ oow dumpdb\
 Once migration is done at step 4 , here we need to perform some manual things.
 
 1) Restore the database in CURQ 16 instance.
+
+# **Master password is `Securitybreach@34`**
+
 2) Install `l10n_nl_rgs_usability` module
 3) We need to install RGS fiscal localization other than current one.
 

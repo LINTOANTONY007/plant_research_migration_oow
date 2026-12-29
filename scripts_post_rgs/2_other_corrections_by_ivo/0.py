@@ -56,4 +56,34 @@ WHERE pt2.id = pt.parent_id
 
 env.cr.execute(f"""update ir_model_data IMD set noupdate = true where imd.model = 'account.tax' and imd.name = '1_btw_21_d';""")
 
+env.cr.execute("""
+WITH dupes AS (
+    SELECT
+        user_id,
+        company_id,
+        (array_agg(id ORDER BY active DESC, id))[1] AS keep_id,
+        array_agg(id ORDER BY active DESC, id) AS emp_ids
+    FROM hr_employee
+    WHERE user_id IS NOT NULL
+    GROUP BY user_id, company_id
+    HAVING count(*) > 1
+),
+to_delete AS (
+    SELECT unnest(emp_ids[2:]) AS id
+    FROM dupes
+)
+DELETE FROM hr_employee e
+USING to_delete d
+WHERE e.id = d.id
+  AND e.active = false
+RETURNING e.id, e.user_id, e.company_id;
+""")
+
+
+# Don't know  should we do this , do this with care
+
+env.cr.execute("""UPDATE ir_model_data
+SET name = replace(name, ' ', '_')
+WHERE id = (SELECT id FROM ir_model_data WHERE name LIKE '% %');""")
+
 env.cr.commit()

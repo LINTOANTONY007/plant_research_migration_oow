@@ -1,5 +1,5 @@
 1) deleted journls with duplicated short code and without journal entries:  done here scripts_post_rgs/other_corrections_by_ivo_2/1.py
 2) deleted  dutch lang ,deleted language with code nl(archived) : done here scripts_post_rgs/other_corrections_by_ivo_2/0.py
-3)  employee deleted which is archive and has 2 linked users :
-4) removed spaces from ir model data by adding in _ instead of space
+3)  employee deleted which is archive and has 2 linked users : done here scripts_post_rgs/other_corrections_by_ivo_2/0.py
+4) removed spaces from ir model data by adding in _ instead of space : done here scripts_post_rgs/other_corrections_by_ivo_2/0.py
 5) Added project_id for sub tasks (same project_id as parent_id) with no project_id but parent_id :  done here scripts_post_rgs/other_corrections_by_ivo_2/0.py
