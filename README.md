@@ -1,5 +1,5 @@
 
-# Plant_Research_Migration - **Step by Step Guide**
+# Plant_Research_Migration - **Step-by-Step Guide**
 
 **References** :
 https://gitlab.com/odoo-openupgrade-wizard/odoo-openupgrade-wizard
@@ -367,7 +367,7 @@ oow restoredb \
 
 ```
 
-Now the db is restored in postgres container in the given name "plant_research".
+Now the db is restored in Postgres container in the given name "plant_research".
 
 # Step 4
 
@@ -424,16 +424,16 @@ oow dumpdb\
 Once migration is done at step 4 , here we need to perform some manual things.
 
 1) Restore the database in CURQ 16 instance.
-2) We need to install RGS fiscal localization other than current one.For doing the same
+2) Install `l10n_nl_rgs_usability` module
+3) We need to install RGS fiscal localization other than current one.
 
-Need to remove attrs from the view `res.config.settings.view.form.inherit.account`  :  
+The field to change localization will be invisible since we have journal entries.
+
+Remove attrs option from the view `res.config.settings.view.form.inherit.account` , there by you can again select another Fiscal Localisation module :
 ```
 attrs="{'invisible': [('has_accounting_entries','!=',False)]}"
-
 ```
-3) install `l10n_nl_rgs_usability` module
-
-4) need to remove sql constrain  : `code_company_uniq`
+4) Remove SQL constrain  : `code_company_uniq`
 
  ```_sql_constraints = [
         ('code_company_uniq', 'unique (company_id, code)', 'Journal codes must be unique per company.'),
@@ -443,7 +443,7 @@ attrs="{'invisible': [('has_accounting_entries','!=',False)]}"
 
 6) Now install RGS localisation
 
-7) Import the back accounts from the account_import.xlsx  from sheet name `accounts to import` : there will be 4 accounts to import
+7) Import the bank accounts from the account_import.xlsx  from sheet name `accounts to import` : there will be 4 accounts to import
    
 ![img_6.png](img_6.png)
 
