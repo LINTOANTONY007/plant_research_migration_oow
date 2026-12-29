@@ -451,6 +451,24 @@ attrs="{'invisible': [('has_accounting_entries','!=',False)]}"
 
 1) Run the scripts in ./scripts_rgs in the folders orders itself.Read those scripts carefully.
 
+```
+conn = psycopg2.connect(
+    database="plant_research",
+    user="odoo",
+    password="root",
+    host="localhost", # use ip of docker instance if postgres is in docker
+    port="5432"
+)
+```
+```
+database = <name of the databse where you want to run the script>
+user = <db user>
+password = <db password>
+host = <use ip of docker instance if postgres is in docker or localhost(127.0.0.1)>
+port = <db port>
+    
+```
+
 2) Now you can revert back the **step 2** 
 3) Install these modules :  account_install,container_install,crm_install,hr_install,l10n_nl_hr_install,project_install,sale_install
 4) Now database is in CURQ 16 stage
@@ -463,3 +481,13 @@ attrs="{'invisible': [('has_accounting_entries','!=',False)]}"
 
 1) Run the scripts in folder ./scripts_post_rgs in the files order.
     steps in folder "1_delete_existing_records" first and then "2_other_corrections_by_ivo"
+
+Use the below given command to run scripts in odoo shell , make sure  to use  `env.cr.commit()` at the end of code to reflect changes in database
+
+```
+docker compose exec -T odoo odoo shell -c /etc/odoo/odoo.conf -d <db_name> < <script path>
+
+```
+```
+eg: docker compose exec -T odoo odoo shell -c /etc/odoo/odoo.conf -d plant_research < test.py
+```

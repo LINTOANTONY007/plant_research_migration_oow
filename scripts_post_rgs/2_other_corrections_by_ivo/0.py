@@ -54,4 +54,6 @@ WHERE pt2.id = pt.parent_id
   AND pt.project_id IS NULL
   AND pt2.project_id IS NOT NULL;""")
 
+env.cr.execute(f"""update ir_model_data IMD set noupdate = true where imd.model = 'account.tax' and imd.name = '1_btw_21_d';""")
+
 env.cr.commit()
