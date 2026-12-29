@@ -468,6 +468,7 @@ host = <use ip of docker instance if postgres is in docker or localhost(127.0.0.
 port = <db port>
     
 ```
+Use `docker inspect -f '{{.NetworkSettings.Networks.bridge.IPAddress}}' <container name / container id>` to get the IP.
 
 2) Now you can revert back the **step 2** 
 3) Install these modules :  account_install,container_install,crm_install,hr_install,l10n_nl_hr_install,project_install,sale_install
